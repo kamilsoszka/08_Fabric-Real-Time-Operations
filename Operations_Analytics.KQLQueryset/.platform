@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLQueryset",
+    "displayName": "Operations_Analytics",
+    "description": "Operations_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6cabe96b-8ba9-8909-46b4-3ffd93a1dd2f"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDashboard",
+    "displayName": "Real-Time Operations Dashboard - Streaming",
+    "description": "Real-Time Operations Dashboard - Streaming"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "34b76575-7a66-b3fd-4b96-ee243ec112ad"
+  }
+}

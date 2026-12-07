@@ -1,0 +1,58 @@
+{
+  "sources": [
+    {
+      "id": "cc15a0e9-d2cd-49dc-804c-7fe65eeea66a",
+      "name": "telemetry_source",
+      "type": "CustomEndpoint",
+      "properties": {}
+    }
+  ],
+  "destinations": [
+    {
+      "id": "ca4de119-5e87-403d-9ebd-19398501973a",
+      "name": "eh_real_time_operations",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "e484debc-4a7f-9a31-4714-e8d5245a452a",
+        "databaseName": "eh_real_time_operations",
+        "tableName": "operations_events",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "es_ops_test-stream"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "es_ops_test-stream",
+          "schema": {
+            "columns": []
+          }
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "055f663b-ae26-46cd-96d1-d90586f451ba",
+      "name": "es_ops_test-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "telemetry_source"
+        }
+      ]
+    }
+  ],
+  "operators": [],
+  "compatibilityLevel": "1.1"
+}
