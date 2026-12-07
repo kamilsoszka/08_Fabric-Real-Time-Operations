@@ -1,0 +1,250 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "minRefreshRate": "30s",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate_V2": "30s",
+    "minRefreshRate_V3": "30s"
+  },
+  "tiles": [
+    {
+      "id": "f4714ebd-8940-4834-9d78-de6d6db28bdd",
+      "title": "Critical Events",
+      "visualType": "card",
+      "pageId": "c0c7d875-b7f7-4934-99c1-74304e4b06da",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "499177d5-a8b9-4705-b432-ed2c8073843b"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": null,
+        "colorRulesDisabled": false,
+        "colorRules": []
+      }
+    },
+    {
+      "id": "084e0124-90ae-4d04-966d-aa6ebfcbcc92",
+      "title": "Risk Score by Equipment",
+      "visualType": "bar",
+      "pageId": "c0c7d875-b7f7-4934-99c1-74304e4b06da",
+      "layout": {
+        "x": 9,
+        "y": 7,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "fab7aa06-82de-41eb-b1fc-c82d347e6818"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {},
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumnTitle": "",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "crossFilter": [],
+        "drillthrough": [],
+        "selectedDataOnLoad": {
+          "all": true,
+          "limit": 10
+        }
+      }
+    },
+    {
+      "id": "dfb8930c-e081-4959-9afe-3c4a7226357a",
+      "title": "Average Temperature Over Time",
+      "visualType": "timechart",
+      "pageId": "c0c7d875-b7f7-4934-99c1-74304e4b06da",
+      "layout": {
+        "x": 0,
+        "y": 7,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "8e7bcbb7-ce08-4884-b7c3-fd8b13e0e499"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {},
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumnTitle": "",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "crossFilter": [],
+        "drillthrough": [],
+        "selectedDataOnLoad": {
+          "all": true,
+          "limit": 10
+        }
+      }
+    },
+    {
+      "id": "7beab175-864d-4e4d-a41d-705ebb21e81a",
+      "title": "Equipment Status Distribution",
+      "visualType": "pie",
+      "pageId": "c0c7d875-b7f7-4934-99c1-74304e4b06da",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "bdff041b-f78d-41b3-90df-047d6d2bbd60"
+      },
+      "visualOptions": {
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "crossFilter": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "labelDisabled": false,
+        "pie__label": [
+          "name",
+          "percentage"
+        ],
+        "tooltipDisabled": false,
+        "pie__tooltip": [
+          "name",
+          "percentage",
+          "value"
+        ],
+        "pie__orderBy": "size",
+        "pie__kind": "pie",
+        "pie__topNSlices": null,
+        "seriesColors": {},
+        "drillthrough": []
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "b44cad3c-dff2-488c-9744-b4fb465c6b4b",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "ed32fb7a-4ce0-4338-a643-bfaa61fc01b3",
+      "kind": "kusto-trident",
+      "name": "eh_real_time_operations",
+      "clusterUri": "",
+      "databaseArtifactId": "245a452a-e8d5-4714-9a31-4a7fe484debc",
+      "database": "e484debc-4a7f-9a31-4714-e8d5245a452a",
+      "workspace": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "c0c7d875-b7f7-4934-99c1-74304e4b06da"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "ed32fb7a-4ce0-4338-a643-bfaa61fc01b3"
+      },
+      "text": "operations_events\n| where status == \"Critical\" or temperature_c >= 85.0 or vibration_mm_s >= 8.0\n| count",
+      "id": "499177d5-a8b9-4705-b432-ed2c8073843b",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "ed32fb7a-4ce0-4338-a643-bfaa61fc01b3"
+      },
+      "text": "operations_events\n| extend risk_score = (temperature_c * 0.7) + (vibration_mm_s * 2.5)\n| summarize AvgRiskScore = round(avg(risk_score), 1) by equipment_id\n| order by AvgRiskScore desc",
+      "id": "fab7aa06-82de-41eb-b1fc-c82d347e6818",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "ed32fb7a-4ce0-4338-a643-bfaa61fc01b3"
+      },
+      "text": "operations_events\n| summarize AvgTemp = avg(temperature_c) by bin(event_time, 1m)\n| order by event_time asc",
+      "id": "8e7bcbb7-ce08-4884-b7c3-fd8b13e0e499",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "ed32fb7a-4ce0-4338-a643-bfaa61fc01b3"
+      },
+      "text": "operations_events\n| summarize Count = count() by status",
+      "id": "bdff041b-f78d-41b3-90df-047d6d2bbd60",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}
